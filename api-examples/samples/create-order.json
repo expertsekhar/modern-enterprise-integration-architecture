@@ -1,0 +1,10 @@
+{
+  "customerId": "CUST-10025",
+  "currency": "INR",
+  "lines": [
+    {
+      "sku": "SOLAR-MOD-550",
+      "quantity": 12
+    }
+  ]
+}
