@@ -1,0 +1,2 @@
+interface_id,source_system,target_system,business_capability,pattern,protocol,owner,criticality,data_classification,sla_or_slo,retry_policy,idempotency_strategy,monitoring,runbook,status
+INT-001,CRM,ERP,Order Management,API,HTTPS,Sales IT,High,Confidential,99.9% monthly,Exponential backoff,Idempotency-Key,Latency and error rate,runbooks/order-api.md,Proposed
