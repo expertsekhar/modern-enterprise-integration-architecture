@@ -1,0 +1,34 @@
+asyncapi: 3.0.0
+info:
+  title: Order Events
+  version: 1.0.0
+  description: Illustrative order lifecycle event contract.
+channels:
+  ordersEvents:
+    address: enterprise.orders.v1
+    messages:
+      OrderCreated:
+        $ref: '#/components/messages/OrderCreated'
+operations:
+  publishOrderCreated:
+    action: send
+    channel:
+      $ref: '#/channels/ordersEvents'
+    messages:
+      - $ref: '#/channels/ordersEvents/messages/OrderCreated'
+components:
+  messages:
+    OrderCreated:
+      name: OrderCreated
+      title: Order Created
+      contentType: application/json
+      payload:
+        type: object
+        required: [eventId, eventType, occurredAt, orderId, customerId]
+        properties:
+          eventId: { type: string, format: uuid }
+          eventType: { type: string, const: OrderCreated }
+          occurredAt: { type: string, format: date-time }
+          orderId: { type: string }
+          customerId: { type: string }
+          schemaVersion: { type: integer, const: 1 }
