@@ -1,0 +1,8 @@
+{
+  "eventId": "6e2a1c4e-0d52-4f08-9b63-2a90e6e9f001",
+  "eventType": "OrderCreated",
+  "occurredAt": "2026-12-04T08:00:00Z",
+  "orderId": "ORD-2026-0001",
+  "customerId": "CUST-10025",
+  "schemaVersion": 1
+}
