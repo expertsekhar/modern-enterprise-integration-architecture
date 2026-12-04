@@ -1,0 +1,19 @@
+name: Validate companion examples
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+jobs:
+  basic-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python example
+        run: python -m py_compile implementations/python-webhook/app.py
+      - name: Validate JSON examples
+        run: |
+          python -m json.tool api-examples/samples/create-order.json > /dev/null
+          python -m json.tool event-driven/samples/order-created.json > /dev/null
